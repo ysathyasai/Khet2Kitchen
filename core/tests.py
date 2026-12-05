@@ -1546,7 +1546,7 @@ class DataIsolationAndDynamicActionTests(TestCase):
         response = self.client.get(reverse("farmer_dashboard"))
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(response.context["my_crops"]), 0)
-        self.assertContains(response, "No crops registered yet")
+        self.assertContains(response, "No crops added yet")
         self.assertNotContains(response, "Private Farmer1 Wheat")
 
     def test_farmer_cannot_edit_other_farmer_crop(self):
