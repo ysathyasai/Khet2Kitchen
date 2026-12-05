@@ -8,7 +8,7 @@
 <div align="center">
 
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![Django](https://img.shields.io/badge/Django-5.1+-092E20?style=flat-square&logo=django&logoColor=white)](https://www.djangoproject.com/)
+[![Django](https://img.shields.io/badge/Django-5.2_LTS-092E20?style=flat-square&logo=django&logoColor=white)](https://www.djangoproject.com/)
 [![Google Gemini](https://img.shields.io/badge/Google%20Gemini-Flash%20Reasoning-4285F4?style=flat-square&logo=google&logoColor=white)](https://ai.google.dev/)
 [![Sarvam AI](https://img.shields.io/badge/Sarvam%20AI-Indic%20Voice%20STT%2FTTS-FF6F00?style=flat-square)](https://www.sarvam.ai/)
 [![SIH 2026](https://img.shields.io/badge/SIH-2026%20Finalist-FF9933?style=flat-square&logo=target&logoColor=white)](https://www.sih.gov.in/)
@@ -56,7 +56,7 @@ Proudly developed for **Smart India Hackathon (SIH 2026)** under Problem Stateme
 | **Shaik Mohammed Imaadh** | **AI/ML Engineer** • Speech & Vision Systems | Sarvam AI Voice Pipeline, Computer Vision Grading & Gemini Reasoning |
 | **Dupalica** | **Frontend Architect** • UI/UX & Design Systems | Mobile Optimization, Responsive Design, CSS Architecture & Dashboards |
 | **Afsha Siddiha** | **Supply Chain Specialist** • Logistics & Policy | Rural PACS Micro-Hub Asset-Light Model, Cold-Chain & ONDC Integration |
-| **Karuneshwari** | **Quality Assurance & Testing Engineer** | Automated Unit & Integration Testing (124 Suites), Security & Data Validation |
+| **Karuneshwari** | **Quality Assurance & Testing Engineer** | Automated Unit & Integration Testing, Security & Data Validation |
 
 ---
 
@@ -228,7 +228,7 @@ flowchart TD
 ### **Backend Framework & APIs**
 | Technology | Purpose | Version |
 | :--- | :--- | :--- |
-| **Django** | Core web framework, ORM, multi-role auth & admin portal | 5.1+ |
+| **Django** | Core web framework, ORM, multi-role auth & admin portal | 5.2 LTS |
 | **Python** | Primary programming language | 3.11 / 3.12 / 3.14 |
 | **Django REST Framework (DRF)** | Dynamic supply chain endpoints, serializers & pricing simulation | 3.15+ |
 | **Fail-Safe OTP Engine** | Non-blocking passwordless auth with 5s socket timeout protection against cloud worker hangs | Native Django / Python Cache |
@@ -300,20 +300,12 @@ pricing simulator continues to work without a login and does not store orders.
 
 ## 🔐 Data Privacy, Security & Access Control
 
-Khet2Kitchen enforces enterprise-grade security standards across all layers:
+Khet2Kitchen uses Django authentication and scoped querysets to separate roles. The prototype still requires a deployment and data-handling review before accepting real orders or customer data.
 
-```python
-# Custom Role-Based Decorator Pattern
-@farmer_required
-def farmer_dashboard(request):
-    crops = Crop.objects.filter(farmer=request.user.farmer_profile)
-    return render(request, 'core/farmer_dashboard.html', {'crops': crops})
-```
 
-- **Strict Multi-Tenant Isolation:** Custom decorators (`@farmer_required`, `@retailer_required`, `@consumer_required`, `@supplier_required`) prevent cross-role data leaks.
-- **Zero-Tamper Financial Auditing:** Every rupee credited or debited from `FarmerWallet` requires an immutable `WalletTransaction` entry linked to verified orders.
-- **Cryptographic MD5 Caching Privacy:** Voice queries are stored under one-way MD5 cache keys with zero Personally Identifiable Information (PII) embedded.
-- **CSRF & Injection Hardening:** All form submissions and AJAX endpoints enforce Django's built-in CSRF token defense and ORM parameterization.
+- Role checks control dashboard access; the demand-order API filters results by retailer unless the caller is an administrator.
+- Wallet balances are application ledger records. This demo does not verify an external payment or make a real bank transfer.
+- Keep database, mail, and AI credentials in environment variables. Leave external API keys blank to run local fallback flows without credentials.
 
 ---
 
