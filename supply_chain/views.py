@@ -8,31 +8,34 @@ Provides DemandOrderViewSet with Dual-Pricing Intelligence Engine factoring in c
 """
 
 from decimal import Decimal
-from django.db.models import Sum, Count, Avg, Q
 from rest_framework import viewsets, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, BasePermission
 
-from supply_chain.models import DemandOrder, Crop, User
-from supply_chain.serializers import (
-    DemandOrderSerializer,
-    FinancialBreakdownSerializer,
-    ChannelAnalyticsSerializer,
-)
+from supply_chain.models import DemandOrder
+from supply_chain.serializers import DemandOrderSerializer
 
 
-class DemandOrderViewSet(viewsets.ModelViewSet):
+class CanViewDemandOrders(BasePermission):
+    def has_permission(self, request, view):
+        user = request.user
+        return user.is_authenticated and user.is_active and (user.is_admin_user or user.is_retailer)
+
+
+class DemandOrderViewSet(viewsets.ReadOnlyModelViewSet):
     """
     ViewSet for managing and analyzing Demand Orders across B2B and COMMUNITY channels.
     Includes built-in pricing intelligence algorithms for bulk freight vs. community drops.
     """
     queryset = DemandOrder.objects.select_related("retailer", "crop").all()
     serializer_class = DemandOrderSerializer
-    permission_classes = [AllowAny]
+    permission_classes = [CanViewDemandOrders]
 
     def get_queryset(self):
         qs = super().get_queryset()
+        if not self.request.user.is_admin_user:
+            qs = qs.filter(retailer=self.request.user)
         channel = self.request.query_params.get("channel")
         if channel in [DemandOrder.Channel.B2B, DemandOrder.Channel.COMMUNITY]:
             qs = qs.filter(channel=channel)
@@ -259,7 +262,7 @@ class DemandOrderViewSet(viewsets.ModelViewSet):
             }
         }, status=status.HTTP_200_OK)
 
-    @action(detail=False, methods=["post"], url_path="simulate-pricing")
+    @action(detail=False, methods=["post"], url_path="simulate-pricing", permission_classes=[AllowAny])
     def simulate_pricing(self, request):
         """
         Simulation sandbox: dynamically calculate economics for arbitrary volume, channel, and pricing.
