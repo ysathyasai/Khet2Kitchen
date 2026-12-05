@@ -522,38 +522,6 @@
             line-height: 1.6;
         }
 
-        /* Demo Credentials Card */
-        .demo-box {
-            background: rgba(245, 158, 11, 0.06);
-            border: 1px solid rgba(245, 158, 11, 0.25);
-            border-radius: 1.25rem;
-            padding: 2rem;
-            margin: 4rem auto 0;
-            max-width: 900px;
-        }
-
-        .demo-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1rem;
-            margin-top: 1.25rem;
-        }
-
-        .demo-pill {
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 0.85rem 1.1rem;
-            border-radius: 0.75rem;
-            font-size: 0.85rem;
-            font-family: 'Inter', sans-serif;
-        }
-
-        .demo-pill strong {
-            color: var(--cta-gold);
-            font-family: 'Outfit', sans-serif;
-            display: block;
-            margin-bottom: 0.25rem;
-        }
 
         /* Bottom Sticky/Docked Banner (Inspired by image_4f6e78.jpg) */
         .bottom-connect-bar {
@@ -740,7 +708,6 @@
             <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
             <li><a href="#features" class="nav-link">AI Grading</a></li>
             <li><a href="#impact" class="nav-link">Direct Highway</a></li>
-            <li><a href="#credentials" class="nav-link">Demo Access</a></li>
             <li><a href="{% url 'consumer_shop' %}" class="nav-link" style="color: var(--cta-gold); font-weight: 700;">🛒 D2C Farm Store</a></li>
         </ul>
 
@@ -930,49 +897,6 @@
             </div>
         </div>
 
-        <!-- Demo Credentials Box for Hackathon Jury -->
-        <div class="demo-box" id="credentials">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
-                <div>
-                    <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--text-white);">
-                        ⚡ Evaluator & Jury Quick-Access Profiles
-                    </h3>
-                    <p style="font-size: 0.85rem; color: var(--text-sub); margin-top: 0.2rem;">
-                        Pre-seeded production accounts localized for the Ministry of Consumer Affairs demo.
-                    </p>
-                </div>
-                <a href="{% url 'login' %}" class="btn-connect-action" style="padding: 0.45rem 1rem; font-size: 0.82rem;">
-                    Go to Login Portal →
-                </a>
-            </div>
-
-            <div class="demo-grid">
-                <div class="demo-pill">
-                    <strong>👨‍🌾 Demo Farmer (Ramesh Kumar)</strong>
-                    ID: <code>+919876543210</code><br>
-                    Password: <code>farmer1234</code><br>
-                    <span style="color: var(--soft-mint); font-size: 0.75rem;">Voice AI, GIS Soil Telemetry, Wallet</span>
-                </div>
-                <div class="demo-pill">
-                    <strong>🏪 Demo Retailer (FreshBazaar TS)</strong>
-                    ID: <code>hyderabad@freshbazaar.in</code><br>
-                    Password: <code>retailer1234</code><br>
-                    <span style="color: var(--soft-mint); font-size: 0.75rem;">Demand Order Matching & Cold Logistics</span>
-                </div>
-                <div class="demo-pill">
-                    <strong>🧪 Demo Supplier (BioAgri TS)</strong>
-                    ID: <code>sales@bioagri-ts.in</code><br>
-                    Password: <code>supplier1234</code><br>
-                    <span style="color: var(--soft-mint); font-size: 0.75rem;">Input Supply Inventory & Stock Updates</span>
-                </div>
-                <div class="demo-pill">
-                    <strong>🛒 Demo Consumer (Priya Reddy)</strong>
-                    ID: <code>consumer@k2k.in</code><br>
-                    Password: <code>consumer1234</code><br>
-                    <span style="color: var(--soft-mint); font-size: 0.75rem;">AI Combos, Active Orders & Farmer Feedback</span>
-                </div>
-            </div>
-        </div>
     </section>
 
     <!-- Bottom Docked Bar (Directly inspired by image_4f6e78.jpg) -->
