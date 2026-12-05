@@ -14,7 +14,6 @@
 [![SIH 2026](https://img.shields.io/badge/SIH-2026%20Finalist-FF9933?style=flat-square&logo=target&logoColor=white)](https://www.sih.gov.in/)
 [![DoCA](https://img.shields.io/badge/DoCA-SIH26033-138808?style=flat-square)](https://consumeraffairs.nic.in/)
 [![Render](https://img.shields.io/badge/Render-Live%20Platform-46E3B7?style=flat-square&logo=render&logoColor=black)](https://khet2kitchen.onrender.com/)
-[![Tests Passing](https://img.shields.io/badge/Tests-124%2F124%20Passed-brightgreen?style=flat-square&logo=checkmarx&logoColor=white)](core/tests.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
 [🌐 Live Platform](https://khet2kitchen.onrender.com/) • [🎯 Problem Statement](#-smart-india-hackathon-problem-statement-sih26033) • [👥 Project Team](#-the-builders-project-team) • [💡 Solution Overview](#-solution-overview) • [✨ Core Features](#-core-features--innovations) • [🏛️ Architecture](#️-system-architecture) • [🛠️ Tech Stack](#️-complete-technology-stack) • [⚙️ Setup & Installation](#-installation--setup) • [📄 LICENSE](LICENSE)
@@ -279,17 +278,23 @@ Comparative financial modeling for a **1,000 kg produce batch** under traditiona
 
 ---
 
-## 🔑 Demo Credentials & Production Access Matrix
+## Local demo and hosted access
 
-Live Production Platform: **[https://khet2kitchen.onrender.com/](https://khet2kitchen.onrender.com/)**
+Demo seed commands only run with `DEBUG=True` on a local SQLite database.
+They create sample accounts without usable passwords. For an isolated local
+demo, set a unique password for each fixture account you need using
+`python manage.py changepassword <identifier>`; use `python manage.py help changepassword`
+for details. Do not expose the demo database or run the dev server on a public interface.
 
-| Role | Username / Identifier | Password | Demo Persona & Scope | Direct Dashboard Route |
-| :--- | :--- | :--- | :--- | :--- |
-| **Farmer** | `+919876543210` | `farmer1234` | **Ramesh Kumar** (Medchal / Hyderabad Cluster) | [`/farmer/dashboard/`](https://khet2kitchen.onrender.com/farmer/dashboard/) |
-| **Retailer** | `hyderabad@freshbazaar.in` | `retailer1234` | **FreshBazaar Hyderabad** (Kirana & Supermarket) | [`/retailer/dashboard/`](https://khet2kitchen.onrender.com/retailer/dashboard/) |
-| **Supplier** | `sales@bioagri-ts.in` | `supplier1234` | **BioAgri Solutions TS** (Certified Seeds & Bio-Inputs) | [`/supplier/dashboard/`](https://khet2kitchen.onrender.com/supplier/dashboard/) |
-| **Consumer** | `consumer@k2k.in` | `consumer1234` | **Aditi Sharma** (My Home Bhooja Community) | [`/consumer/dashboard/`](https://khet2kitchen.onrender.com/consumer/dashboard/) |
-| **Command Admin** | `admin@k2k.org` | `admin1234` | **K2K Central Dispatch** (HUB-HYD-01 Regional Center) | [`/k2k-command/`](https://khet2kitchen.onrender.com/k2k-command/) |
+Hosted deployments no longer seed demo accounts. On an existing deployment,
+review and disable any old demo accounts (especially the fixture admin) in Django
+admin, expire existing sessions if they may have been used, and review access logs.
+Do not reuse published passwords or share hosted credentials in documentation.
+
+The demand-order API is read-only: signed-in retailers see their own orders and
+totals, while administrators see all orders. Create orders in the retailer
+dashboard and manage them through the authorized dashboard or Django admin. The
+pricing simulator continues to work without a login and does not store orders.
 
 ---
 
@@ -317,9 +322,9 @@ def farmer_dashboard(request):
 ### **Prerequisites**
 - Python 3.11, 3.12, or 3.14 – [python.org](https://www.python.org/)
 - Git – [git-scm.com](https://git-scm.com/)
-- Free API Keys:
+- Optional API keys for cloud AI features:
   - [Sarvam AI API Key](https://www.sarvam.ai/) (for Indic Voice STT/TTS)
-  - [Google AI Studio API Key](https://aistudio.google.com/) (for Gemini 2.5 Flash)
+  - [Google AI Studio API Key](https://aistudio.google.com/) (for Gemini)
 
 ### **Step 1: Clone the Repository**
 ```bash
@@ -351,17 +356,17 @@ Create a `.env` file in the root directory:
 ```ini
 SECRET_KEY=your-django-secret-key-here
 DEBUG=True
-ALLOWED_HOSTS=localhost,127.0.0.1,.onrender.com
+ALLOWED_HOSTS=localhost,127.0.0.1
 
 # Database (SQLite default for local development)
 DATABASE_URL=sqlite:///db.sqlite3
 
 # Sarvam AI (Speech-to-Text & Text-to-Speech)
-SARVAM_API_KEY=your_sarvam_api_key_here
+SARVAM_API_KEY=
 SARVAM_API_BASE_URL=https://api.sarvam.ai
 
 # Google Gemini API
-GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_API_KEY=
 GEMINI_MODEL_NAME=gemini-3.6-flash
 ```
 
@@ -370,6 +375,8 @@ GEMINI_MODEL_NAME=gemini-3.6-flash
 python manage.py migrate
 python manage.py seed_k2k_demo
 python manage.py seed_k2k_data
+# Optional: set your own password for one fixture account
+python manage.py changepassword admin@k2k.org
 ```
 
 ### **Step 6: Run the Server**
@@ -382,10 +389,10 @@ Visit the local portal at: **`http://127.0.0.1:8000/`**
 
 ## 🧪 Automated Testing
 
-The project includes **124 comprehensive unit and integration tests** validating data isolation, unified Password/Email/SMS authentication, voice synthesis caching, computer vision grading, crop variety auto-detection, dual-channel pricing calculations, and mobile UI responsiveness:
+The Django suite uses disposable SQLite and checks role isolation, password sign-in, OTP and voice fallbacks, crop grading, pricing, and rendered markup. It does not require a collected static build, live credentials, or a hosted database. Markup checks are not a substitute for testing on a phone.
 
 ```bash
-# Run the complete test suite (124 tests)
+# Run the complete test suite
 python manage.py test
 
 # Run core marketplace tests specifically
@@ -416,7 +423,7 @@ Khet2Kitchen/
 │   ├── otp_views.py                    # Passwordless login and registration endpoints
 │   ├── ai_recipe.py                    # Gemini Recipe-to-Combo engine
 │   ├── admin.py                        # Django Admin portal registration
-│   ├── tests.py                        # 124 comprehensive test suites
+│   ├── tests.py                        # Django unit and integration tests
 │   └── management/commands/
 │       └── seed_k2k_demo.py            # Local demo database seeder
 ├── supply_chain/                       # B2B & D2C Dual-Pricing Intelligence Engine
