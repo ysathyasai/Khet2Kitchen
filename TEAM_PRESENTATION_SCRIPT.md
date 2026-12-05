@@ -6,14 +6,11 @@
 
 ---
 
-## 📋 Production Demo Credentials & Master Access Matrix
+## Local jury demo
 
-| Role | Username / Identifier | Password | Primary Demo Profile & Location | Target Route / URL |
-| :--- | :--- | :--- | :--- | :--- |
-| **Demo Farmer** | `+919876543210` | `farmer1234` | **Ramesh Kumar** (Niphad / Hyderabad Cluster) | [`/farmer/dashboard/`](https://khet2kitchen.onrender.com/farmer/dashboard/) |
-| **Demo Retailer** | `hyderabad@freshbazaar.in` | `retailer1234` | **FreshBazaar Hyderabad** (Secunderabad - 500003) | [`/retailer/dashboard/`](https://khet2kitchen.onrender.com/retailer/dashboard/) |
-| **Demo Supplier** | `sales@bioagri-ts.in` | `supplier1234` | **BioAgri Solutions TS** (Medchal - 501401) | [`/supplier/dashboard/`](https://khet2kitchen.onrender.com/supplier/dashboard/) |
-| **Command Admin** | `admin@k2k.org` | `admin1234` | **K2K Central Dispatch** (HUB-HYD-01 Mega Hub) | [`/k2k-command/`](https://khet2kitchen.onrender.com/k2k-command/) |
+Run the walkthrough on a private local SQLite fixture. Follow the setup in
+[the README](README.md#local-demo-and-hosted-access), set unique local passwords
+for the roles shown, and keep credentials off the projector and out of this file.
 
 ---
 
@@ -34,9 +31,9 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **0:00 - 1:00** | **The Hook & The Crisis** | `Speaker 1 / Presenter A` | **SLIDE 1 & 2** (The 5-Middleman Value Drain Diagram) | Farmer earns 32p/₹1; 22% post-harvest spoilage; 45-day payment cycles. |
 | **1:00 - 2:00** | **The K2K Solution** | `Speaker 1 / Presenter A` | **SLIDE 3** (Phygital Architecture: Micro-Hubs + ONDC + AI) | 15 km hyper-local drop-off; Zero physical mandi auctions; Guaranteed forward contracts. |
-| **2:00 - 3:15** | **Farmer Live Walkthrough** | `Speaker 2 / Presenter B` | **LIVE DEMO:** [`/farmer/weather/`](https://khet2kitchen.onrender.com/farmer/weather/) & Indic Voice Modal | Sarvam AI Indic Voice (Telugu/Hindi); Open-Meteo GIS root-zone soil telemetry. |
-| **3:15 - 4:15** | **AI Grading & T+0 Settlement** | `Speaker 2 / Presenter B` | **LIVE DEMO:** [`/farmer/graded-produce/`](https://khet2kitchen.onrender.com/farmer/graded-produce/) & [`/farmer/wallet/`](https://khet2kitchen.onrender.com/farmer/wallet/) | Batch `K2K-BTH-TOM-01` (94.2% Grade A); ₹24,000 net vs ₹17,280 mandi (+38.9%); Instant UPI. |
-| **4:15 - 5:15** | **Retailer & Cold Logistics** | `Speaker 3 / Presenter C` | **LIVE DEMO:** [`/retailer/dashboard/`](https://khet2kitchen.onrender.com/retailer/dashboard/) & [`/farmer/logistics/`](https://khet2kitchen.onrender.com/farmer/logistics/) | FreshBazaar Hyderabad demand matching; 3.5T Solar Reefer EV route (<4 hrs farm-to-shelf). |
+| **2:00 - 3:15** | **Farmer Live Walkthrough** | `Speaker 2 / Presenter B` | **LIVE DEMO:** [`/farmer/weather/`](http://127.0.0.1:8000/farmer/weather/) & Indic Voice Modal | Sarvam AI Indic Voice (Telugu/Hindi); Open-Meteo GIS root-zone soil telemetry. |
+| **3:15 - 4:15** | **AI Grading & T+0 Settlement** | `Speaker 2 / Presenter B` | **LIVE DEMO:** [`/farmer/graded-produce/`](http://127.0.0.1:8000/farmer/graded-produce/) & [`/farmer/wallet/`](http://127.0.0.1:8000/farmer/wallet/) | Batch `K2K-BTH-TOM-01` (94.2% Grade A); ₹24,000 net vs ₹17,280 mandi (+38.9%); Instant UPI. |
+| **4:15 - 5:15** | **Retailer & Cold Logistics** | `Speaker 3 / Presenter C` | **LIVE DEMO:** [`/retailer/dashboard/`](http://127.0.0.1:8000/retailer/dashboard/) & [`/farmer/logistics/`](http://127.0.0.1:8000/farmer/logistics/) | FreshBazaar Hyderabad demand matching; 3.5T Solar Reefer EV route (<4 hrs farm-to-shelf). |
 | **5:15 - 6:15** | **Unit Economics & Feasibility** | `Speaker 3 / Presenter C` | **SLIDE 4** (Unit Economics & PACS/AIF Asset-Light Model) | 3% platform facilitation fee; Asset-light primary agricultural credit society (PACS) hubs. |
 | **6:15 - 7:00** | **National Scale & Closing** | `Speaker 1 / Presenter A` | **SLIDE 5** (ONDC Architecture & Closing Impact Vision) | Connecting 140M smallholders directly to urban plates. "Khet se Kitchen tak, seedha aur sachha." |
 | **7:00 - 10:00** | **DoCA Jury Q&A Defense** | `All Presenters` | **JURY DEFENSE MATRIX** (Targeted rapid-fire counters) | APMC compliance, rural lighting, PACS capex, market glut price crashes. |
@@ -94,7 +91,7 @@ K2K is a **phygital supply chain ecosystem** built on three ground-level operati
 2. **Objective AI Quality Grading:** No more corrupt manual price-docking by middlemen. The farmer passes their crate through an automated optical scanning station that grades color, firmness, diameter, and surface defects in 8 seconds flat.
 3. **Pre-Committed Demand Dispatch:** Every crate that enters our hub is already matched to pre-committed bulk orders from verified retailers like supermarkets, cloud kitchens, and restaurant chains—dispatched in IoT-monitored, temperature-controlled electric vehicles.
 
-Let's stop talking in abstract slides. Let us show you K2K running **live in production** right now."
+Let's stop talking in abstract slides. Let us show you K2K running **in a local demo** right now."
 
 ---
 
@@ -103,7 +100,7 @@ Let's stop talking in abstract slides. Let us show you K2K running **live in pro
 **Speaker:** `Speaker 2 / Presenter B`  
 **Goal:** Prove that a real, non-tech-savvy rural farmer can operate this platform in their mother tongue without typing.  
 
-> **[VISUAL ACTION: Switch laptop screen to LIVE BROWSER on projector. Navigate to `https://khet2kitchen.onrender.com/login/`. Log in as Demo Farmer: Identifier: `+919876543210`, Password: `farmer1234`. The screen loads the Dark Forest Green Farmer Portal.]**
+> **[VISUAL ACTION: Open the local sign-in page and use the prepared farmer profile.]**
 
 **Speaker 2:**  
 "We are logged in as **Ramesh Kumar**, a smallholder vegetable farmer. 
@@ -180,7 +177,7 @@ With one tap on this button, funds are transferred directly into Ramesh's Aadhaa
 **Speaker:** `Speaker 3 / Presenter C`  
 **Goal:** Show the other side of the marketplace—how bulk buyers procure fresher food cheaper and how cold transport is optimized.  
 
-> **[LIVE DEMO ACTION: Open an Incognito Window or log out and log in as Demo Retailer: Identifier: `hyderabad@freshbazaar.in`, Password: `retailer1234`. The screen loads the Retailer Hub.]**
+> **[LIVE DEMO ACTION: Use a separate browser window for the prepared local retailer profile.]**
 
 **Speaker 3:**  
 "Now let's step into the shoes of the buyer: **FreshBazaar Hyderabad**, a premium supermarket chain with 18 outlets across Telangana.
@@ -364,19 +361,19 @@ K2K gives DoCA a **real-time national dashboard** of harvest readiness:
 | Timestamp | Visual Mode | Exact Action & URL | Expected Screen Appearance | Backup Plan if Network Lags |
 | :--- | :--- | :--- | :--- | :--- |
 | **0:00 - 1:55** | **PPT Slides** | Display Slides 1, 2, 3 on Full Screen | High-impact visuals, Middleman Diagram, Architecture Blueprint | Keep slide deck stored locally as PDF on desktop. |
-| **1:55 - 2:05** | **Browser Transition** | Alt-Tab to Chrome tab: [`/login/`](https://khet2kitchen.onrender.com/login/) | Clean Login Page; Credentials pre-filled for `+919876543210` / `farmer1234` | If logged out, enter credentials and click `Sign In to Portal`. |
+| **1:55 - 2:05** | **Browser Transition** | Alt-Tab to Chrome tab: [`/login/`](http://127.0.0.1:8000/login/) | Clean Login Page; Credentials pre-filled for `+919876543210` / `farmer1234` | If logged out, enter credentials and click `Sign In to Portal`. |
 | **2:05 - 2:40** | **Live Browser** | Click `Voice Advisory` 🎙️ button | Vernacular Voice Assistant Modal opens with waveform animation | Quick-prompt pills inside modal can be clicked if mic input is muted. |
-| **2:40 - 3:15** | **Live Browser** | Navigate to [`/farmer/weather/`](https://khet2kitchen.onrender.com/farmer/weather/) | Leaflet OpenStreetMap centers on farm; Telemetry badges: 28% Soil Moisture | Click preset pill `Telangana Zone` to force instant marker re-center. |
-| **3:15 - 3:45** | **Live Browser** | Navigate to [`/farmer/dashboard/`](https://khet2kitchen.onrender.com/farmer/dashboard/) ➔ Click `🔍 Inspect` | Batch Details page loads with 5-Step Farm-to-Fork Journey & 98.6% Grade A badge | Direct URL bookmark: `/farmer/crops/5/inspect/`. |
-| **3:45 - 4:15** | **Live Browser** | Navigate to [`/farmer/wallet/`](https://khet2kitchen.onrender.com/farmer/wallet/) | Digital Wallet with ₹38,150 balance and recent IMPS credit ledger entries | Highlight instant UPI settlement rail linked to farmer phone. |
-| **4:15 - 4:50** | **Live Browser** | Alt-Tab to 2nd Tab: [`/retailer/dashboard/`](https://khet2kitchen.onrender.com/retailer/dashboard/) | FreshBazaar Hyderabad portal with active 500kg & 1200kg orders | Pre-open in an incognito window prior to stepping onto stage. |
-| **4:50 - 5:15** | **Live Browser** | Navigate to [`/farmer/logistics/`](https://khet2kitchen.onrender.com/farmer/logistics/) | Solar Reefer EV Fleet Telemetry & Multi-Stop Route Optimization | Point out 4°C sensor audit and 34-minute delivery ETA. |
+| **2:40 - 3:15** | **Live Browser** | Navigate to [`/farmer/weather/`](http://127.0.0.1:8000/farmer/weather/) | Leaflet OpenStreetMap centers on farm; Telemetry badges: 28% Soil Moisture | Click preset pill `Telangana Zone` to force instant marker re-center. |
+| **3:15 - 3:45** | **Live Browser** | Navigate to [`/farmer/dashboard/`](http://127.0.0.1:8000/farmer/dashboard/) ➔ Click `🔍 Inspect` | Batch Details page loads with 5-Step Farm-to-Fork Journey & 98.6% Grade A badge | Direct URL bookmark: `/farmer/crops/5/inspect/`. |
+| **3:45 - 4:15** | **Live Browser** | Navigate to [`/farmer/wallet/`](http://127.0.0.1:8000/farmer/wallet/) | Digital Wallet with ₹38,150 balance and recent IMPS credit ledger entries | Highlight instant UPI settlement rail linked to farmer phone. |
+| **4:15 - 4:50** | **Live Browser** | Alt-Tab to 2nd Tab: [`/retailer/dashboard/`](http://127.0.0.1:8000/retailer/dashboard/) | FreshBazaar Hyderabad portal with active 500kg & 1200kg orders | Pre-open in an incognito window prior to stepping onto stage. |
+| **4:50 - 5:15** | **Live Browser** | Navigate to [`/farmer/logistics/`](http://127.0.0.1:8000/farmer/logistics/) | Solar Reefer EV Fleet Telemetry & Multi-Stop Route Optimization | Point out 4°C sensor audit and 34-minute delivery ETA. |
 | **5:15 - 7:00** | **PPT Slides** | Alt-Tab to Slide 4 (Unit Economics) and Slide 5 (Closing & ONDC) | Clear economic comparison table, ONDC rail diagram, closing punchline | Deliver final words with energy, standing tall facing the judges. |
 
 ---
 
 ## 🎯 Final Pre-Pitch Readiness Checklist (5 Minutes Before Stage)
-- [ ] Render Live URL tested and warm: `curl -I https://khet2kitchen.onrender.com/` (ensures free-tier instance is not asleep).
+- [ ] Local demo server running: `curl -I http://127.0.0.1:8000/` (checks the demo is reachable).
 - [ ] Two browser windows open:
   - Window 1: Logged in as Farmer (`+919876543210`).
   - Window 2 (Incognito): Logged in as Retailer (`hyderabad@freshbazaar.in`).

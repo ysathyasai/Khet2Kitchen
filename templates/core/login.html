@@ -211,28 +211,6 @@
             box-shadow: 0 6px 16px rgba(19, 56, 38, 0.3);
         }
 
-        /* Demo Fill Buttons */
-        .demo-pill-btn {
-            background: #F9FAFB;
-            border: 1px solid #E5E7EB;
-            border-radius: 0.5rem;
-            padding: 0.45rem 0.65rem;
-            font-size: 0.76rem;
-            font-weight: 600;
-            color: #374151;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            text-align: left;
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-
-        .demo-pill-btn:hover {
-            background: #E6F4EA;
-            border-color: #A3C2B0;
-            color: #133826;
-        }
 
         .alert-danger {
             background: #FEF2F2;
@@ -344,31 +322,6 @@
                 </div>
             </form>
 
-            <!-- One-Click Demo Credentials Autofill Drawer -->
-            <div style="margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--card-border);">
-                <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.6rem; text-align: center;">
-                    ⚡ Quick Demo Autofill (Click Role to Populate)
-                </div>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem;">
-                    <button type="button" class="demo-pill-btn" onclick="fillDemo('+919876543210', 'farmer1234')">
-                        <span>👨‍🌾</span>
-                        <span><strong>Farmer</strong> (+91987...)</span>
-                    </button>
-                    <button type="button" class="demo-pill-btn" onclick="fillDemo('procure@freshbazaar.in', 'retailer1234')">
-                        <span>🏬</span>
-                        <span><strong>Retailer</strong> (procure@...)</span>
-                    </button>
-                    <button type="button" class="demo-pill-btn" onclick="fillDemo('sales@bioagri.com', 'supplier1234')">
-                        <span>🚜</span>
-                        <span><strong>Supplier</strong> (sales@...)</span>
-                    </button>
-                    <button type="button" class="demo-pill-btn" onclick="fillDemo('admin@k2k.org', 'admin1234')">
-                        <span>🛡️</span>
-                        <span><strong>Admin</strong> (admin@...)</span>
-                    </button>
-                </div>
-            </div>
-
             <!-- Security Footer -->
             <div style="margin-top: 1.25rem; text-align: center; font-size: 0.76rem; color: var(--text-muted);">
                 🔒 Strict Role-Based Access Control (RBAC) automatically routes you to your authorized dashboard.
@@ -381,15 +334,6 @@
         &copy; 2026 Project Khet2Kitchen (K2K) • Direct Agri-Supply Disintermediation
     </footer>
 
-    <script>
-        function fillDemo(identifier, password) {
-            const userInput = document.getElementById('id_username');
-            const passInput = document.getElementById('id_password');
-            if (userInput) userInput.value = identifier;
-            if (passInput) passInput.value = password;
-            userInput.focus();
-        }
-    </script>
 </body>
 
 </html>

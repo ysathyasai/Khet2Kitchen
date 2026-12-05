@@ -14,6 +14,8 @@ from decimal import Decimal
 from django.core.management.base import BaseCommand
 from django.utils import timezone
 
+from core.management.demo_safety import require_local_demo_database
+
 from supply_chain.models import Crop, DemandOrder, MicroHub, User
 
 
@@ -21,6 +23,7 @@ class Command(BaseCommand):
     help = "Seeds K2K Dual-Channel Supply Chain Demand Orders (B2B Wholesale & D2C Community Drops)"
 
     def handle(self, *args, **options):
+        require_local_demo_database()
         if hasattr(sys.stdout, "reconfigure"):
             try:
                 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -59,7 +62,7 @@ class Command(BaseCommand):
             )
 
         # 3. Ensure Retailer / Buyer User exists
-        b2b_retailer, _ = User.objects.get_or_create(
+        b2b_retailer, created = User.objects.get_or_create(
             identifier="retailer@k2k.org",
             defaults={
                 "email": "retailer@k2k.org",
@@ -72,11 +75,11 @@ class Command(BaseCommand):
                 "pincode": "500016",
             },
         )
-        if not b2b_retailer.has_usable_password():
-            b2b_retailer.set_password("retailer1234")
+        if created:
+            b2b_retailer.set_unusable_password()
             b2b_retailer.save()
 
-        community_coordinator, _ = User.objects.get_or_create(
+        community_coordinator, created = User.objects.get_or_create(
             identifier="rwa.coordinator@k2k.org",
             defaults={
                 "email": "rwa.coordinator@k2k.org",
@@ -89,8 +92,8 @@ class Command(BaseCommand):
                 "pincode": "500081",
             },
         )
-        if not community_coordinator.has_usable_password():
-            community_coordinator.set_password("community1234")
+        if created:
+            community_coordinator.set_unusable_password()
             community_coordinator.save()
 
         # 4. Generate B2B Wholesale Demand Order

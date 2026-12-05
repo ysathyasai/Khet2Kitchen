@@ -1,10 +1,13 @@
 import base64
+from io import StringIO
 from decimal import Decimal
 from django.contrib.auth import authenticate
 from django.core.cache import cache
+from django.core.management import call_command
+from django.core.management.base import CommandError
 from django.core.exceptions import ObjectDoesNotExist, PermissionDenied, ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import TestCase, Client
+from django.test import TestCase, Client, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
@@ -1020,7 +1023,9 @@ class VoiceAssistEndpointTests(TestCase):
         data = response.json()
         self.assertFalse(data["success"])
 
-    def test_farmer_text_query_success(self):
+    @override_settings(GEMINI_API_KEY="")
+    @patch("core.voice_services.SarvamVoiceService.synthesize_speech", return_value=None)
+    def test_farmer_text_query_uses_browser_audio_fallback(self, mock_synthesize):
         self.client.force_login(self.farmer)
         response = self.client.post(reverse("api_voice_assist"), {"text": "मेरा वॉलेट बैलेंस कितना है?"})
         self.assertEqual(response.status_code, 200)
@@ -1029,7 +1034,10 @@ class VoiceAssistEndpointTests(TestCase):
         self.assertEqual(data["intent"], "wallet_balance")
         cleaned_text = data["response_text"].replace(",", "")
         self.assertTrue("15000" in cleaned_text or "15,000" in data["response_text"])
-        self.assertTrue(len(data["audio_base64"]) > 0)
+        self.assertEqual(data["audio_base64"], "")
+        self.assertEqual(data["audio_source"], "browser_speech")
+        self.assertFalse(data["sarvam_tts_enabled"])
+        mock_synthesize.assert_called_once()
 
     @patch("core.views.SarvamVoiceService.transcribe_audio")
     def test_farmer_audio_file_upload_success(self, mock_transcribe):
@@ -1538,7 +1546,7 @@ class DataIsolationAndDynamicActionTests(TestCase):
         response = self.client.get(reverse("farmer_dashboard"))
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(response.context["my_crops"]), 0)
-        self.assertContains(response, "No crops registered yet")
+        self.assertContains(response, "No crops added yet")
         self.assertNotContains(response, "Private Farmer1 Wheat")
 
     def test_farmer_cannot_edit_other_farmer_crop(self):
@@ -2705,3 +2713,35 @@ class ActionOrientedVoiceAssistantTests(TestCase):
 
 
 
+
+
+class LocalDemoSafetyTests(TestCase):
+    @override_settings(DEBUG=False)
+    def test_hosted_demo_seeds_are_refused_before_creating_users(self):
+        for command in ("seed_k2k_demo", "seed_k2k_data"):
+            with self.subTest(command=command), self.assertRaisesMessage(CommandError, "local SQLite"):
+                call_command(command, stdout=StringIO())
+        self.assertFalse(User.objects.exists())
+
+    @override_settings(DEBUG=True)
+    def test_non_sqlite_demo_seeds_are_refused(self):
+        with patch("core.management.demo_safety.connection.vendor", "postgresql"):
+            for command in ("seed_k2k_demo", "seed_k2k_data"):
+                with self.subTest(command=command), self.assertRaisesMessage(CommandError, "local SQLite"):
+                    call_command(command, stdout=StringIO())
+
+    @override_settings(DEBUG=True)
+    def test_local_fixtures_have_no_passwords_and_reseed_preserves_local_password(self):
+        call_command("seed_k2k_demo", stdout=StringIO())
+        call_command("seed_k2k_data", stdout=StringIO())
+        admin = User.objects.get(is_superuser=True)
+        self.assertTrue(all(not user.has_usable_password() for user in User.objects.all()))
+        admin.set_password("local-test-only-passphrase")
+        admin.save(update_fields=["password"])
+        call_command("seed_k2k_demo", stdout=StringIO())
+        admin.refresh_from_db()
+        self.assertTrue(admin.check_password("local-test-only-passphrase"))
+
+    def test_rendered_pages_do_not_publish_fixture_access(self):
+        self.assertNotContains(self.client.get(reverse("login")), "fillDemo")
+        self.assertNotContains(self.client.get(reverse("home")), 'id="credentials"')

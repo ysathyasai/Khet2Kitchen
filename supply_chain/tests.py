@@ -4,7 +4,7 @@ Tests for Khet2Kitchen (K2K) Supply Chain Dual-Pricing & Fulfillment Models.
 
 from decimal import Decimal
 from datetime import timedelta
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.utils import timezone
 from django.core.management import call_command
 from rest_framework.test import APIClient
@@ -109,6 +109,7 @@ class SupplyChainDualPricingTests(TestCase):
             required_date=timezone.now().date() + timedelta(days=2),
         )
 
+        self.client.force_authenticate(self.retailer)
         # 1. List demand orders
         res = self.client.get("/api/supply-chain/demand-orders/")
         self.assertEqual(res.status_code, 200)
@@ -131,6 +132,7 @@ class SupplyChainDualPricingTests(TestCase):
         self.assertIn("channels", res_ca.json())
         self.assertIn("comparison_summary", res_ca.json())
 
+        self.client.force_authenticate(user=None)
         # 5. Simulate Pricing Sandbox endpoint
         sim_payload = {
             "channel": "COMMUNITY",
@@ -142,8 +144,39 @@ class SupplyChainDualPricingTests(TestCase):
         self.assertEqual(res_sim.status_code, 200)
         self.assertEqual(res_sim.json()["net_platform_profit"], 12850.0)
 
+    @override_settings(DEBUG=True)
     def test_seed_k2k_data_management_command(self):
         """Test management command execution."""
         call_command("seed_k2k_data")
         self.assertTrue(DemandOrder.objects.filter(channel=DemandOrder.Channel.B2B).exists())
         self.assertTrue(DemandOrder.objects.filter(channel=DemandOrder.Channel.COMMUNITY).exists())
+
+    def test_demand_order_access_is_scoped_and_read_only(self):
+        other = User.objects.create_user(identifier="other@test.example", role=User.Role.RETAILER)
+        own_order = DemandOrder.objects.create(
+            retailer=self.retailer, crop=self.crop, required_volume_kg=10,
+            required_date=timezone.localdate(),
+        )
+        other_order = DemandOrder.objects.create(
+            retailer=other, crop=self.crop, required_volume_kg=80,
+            required_date=timezone.localdate(),
+        )
+        root = "/api/supply-chain/demand-orders/"
+        other_path = f"{root}{other_order.pk}/"
+        self.assertEqual(self.client.get(root).status_code, 403)
+        farmer = User.objects.create_user(identifier="+919000000001", role=User.Role.FARMER)
+        self.client.force_authenticate(farmer)
+        self.assertEqual(self.client.get(root).status_code, 403)
+
+        self.client.force_authenticate(self.retailer)
+        self.assertEqual([row["id"] for row in self.client.get(root).json()], [own_order.pk])
+        self.assertEqual(self.client.get(other_path).status_code, 404)
+        self.assertEqual(self.client.get(f"{other_path}financial-breakdown/").status_code, 404)
+        channels = self.client.get(f"{root}channel-analytics/").json()["channels"]
+        self.assertEqual(sum(row["total_volume_kg"] for row in channels), 10)
+        self.assertEqual(self.client.options(root).headers["Allow"], "GET, HEAD, OPTIONS")
+        self.assertEqual(self.client.options(f"{root}{own_order.pk}/").headers["Allow"], "GET, HEAD, OPTIONS")
+
+        admin = User.objects.create_superuser(identifier="admin@test.example", password=None)
+        self.client.force_authenticate(admin)
+        self.assertEqual({row["id"] for row in self.client.get(root).json()}, {own_order.pk, other_order.pk})
