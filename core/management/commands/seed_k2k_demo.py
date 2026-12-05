@@ -3,6 +3,8 @@ from datetime import timedelta
 from django.core.management.base import BaseCommand
 from django.utils import timezone
 
+from core.management.demo_safety import require_local_demo_database
+
 from core.models import (
     Batch,
     ConsumerFeedback,
@@ -27,8 +29,10 @@ class Command(BaseCommand):
     help = "Seeds comprehensive demo data for Project Khet2Kitchen (K2K) platform with localized TS/Hyderabad accounts."
 
     def handle(self, *args, **options):
+        require_local_demo_database()
         self.stdout.write(self.style.NOTICE("[K2K] Seeding Khet2Kitchen demo data..."))
 
+        # Fixture accounts require an explicit local changepassword to sign in.
         # 1. Admin / Superuser
         admin, created = User.objects.get_or_create(
             identifier="admin@k2k.org",
@@ -42,9 +46,9 @@ class Command(BaseCommand):
             },
         )
         if created:
-            admin.set_password("admin1234")
+            admin.set_unusable_password()
             admin.save()
-            self.stdout.write(self.style.SUCCESS("[OK] Created Admin: admin@k2k.org / admin1234"))
+            self.stdout.write(self.style.SUCCESS("[OK] Created Admin: admin@k2k.org"))
 
         # 2. Farmers (Authenticate via Mobile)
         farmer1, created = User.objects.get_or_create(
@@ -60,7 +64,7 @@ class Command(BaseCommand):
             },
         )
         if created:
-            farmer1.set_password("farmer1234")
+            farmer1.set_unusable_password()
             farmer1.save()
 
         farmer2, created = User.objects.get_or_create(
@@ -76,9 +80,9 @@ class Command(BaseCommand):
             },
         )
         if created:
-            farmer2.set_password("farmer1234")
+            farmer2.set_unusable_password()
             farmer2.save()
-        self.stdout.write(self.style.SUCCESS("[OK] Created Farmers: +919876543210, +919876543211 (pwd: farmer1234)"))
+        self.stdout.write(self.style.SUCCESS("[OK] Created Farmers: +919876543210, +919876543211"))
 
         # 3. Retailers (Authenticate via Email)
         retailer1, created = User.objects.get_or_create(
@@ -94,7 +98,7 @@ class Command(BaseCommand):
             },
         )
         if created:
-            retailer1.set_password("retailer1234")
+            retailer1.set_unusable_password()
             retailer1.save()
 
         # Localized Demo Retailer (Hyderabad, Telangana)
@@ -111,9 +115,9 @@ class Command(BaseCommand):
             },
         )
         if created:
-            retailer_hyd.set_password("retailer1234")
+            retailer_hyd.set_unusable_password()
             retailer_hyd.save()
-        self.stdout.write(self.style.SUCCESS("[OK] Created Retailers: procure@freshbazaar.in, hyderabad@freshbazaar.in (pwd: retailer1234)"))
+        self.stdout.write(self.style.SUCCESS("[OK] Created Retailers: procure@freshbazaar.in, hyderabad@freshbazaar.in"))
 
         # 4. Suppliers (Authenticate via Email)
         supplier1, created = User.objects.get_or_create(
@@ -129,7 +133,7 @@ class Command(BaseCommand):
             },
         )
         if created:
-            supplier1.set_password("supplier1234")
+            supplier1.set_unusable_password()
             supplier1.save()
 
         # Localized Demo Supplier (Medchal, Telangana)
@@ -146,9 +150,9 @@ class Command(BaseCommand):
             },
         )
         if created:
-            supplier_ts.set_password("supplier1234")
+            supplier_ts.set_unusable_password()
             supplier_ts.save()
-        self.stdout.write(self.style.SUCCESS("[OK] Created Suppliers: sales@bioagri.com, sales@bioagri-ts.in (pwd: supplier1234)"))
+        self.stdout.write(self.style.SUCCESS("[OK] Created Suppliers: sales@bioagri.com, sales@bioagri-ts.in"))
 
         # 5. Consumers (Authenticate via Mobile or Email)
         consumer1, created = User.objects.get_or_create(
@@ -165,9 +169,9 @@ class Command(BaseCommand):
             },
         )
         if created:
-            consumer1.set_password("consumer1234")
+            consumer1.set_unusable_password()
             consumer1.save()
-        self.stdout.write(self.style.SUCCESS("[OK] Created Consumer: consumer@k2k.in (pwd: consumer1234)"))
+        self.stdout.write(self.style.SUCCESS("[OK] Created Consumer: consumer@k2k.in"))
 
         # 6. MicroHubs
         hub1, _ = MicroHub.objects.get_or_create(
